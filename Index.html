@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bihar Land Calculator - जमीन माप कैलकुलेटर</title>
+<meta name="description" content="Bihar land calculator. Kattha, Dhur, Decimal, Bigha aur Square Feet mein zameen ki maap convert karein.">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f0f5f1;
+  color:#193b2c;
+}
+header{
+  background:#174b32;
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+}
+header h1{margin:0 0 10px;font-size:27px}
+header p{margin:0;color:#d5e9db}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{
+  background:white;
+  padding:22px;
+  border-radius:14px;
+  margin-bottom:20px;
+  box-shadow:0 3px 15px #0000000c;
+}
+h2{font-size:21px;margin-top:0}
+label{display:block;font-weight:bold;margin:14px 0 7px}
+input,select{
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd8ce;
+  border-radius:8px;
+  font-size:16px;
+  background:white;
+}
+button{
+  border:0;
+  border-radius:8px;
+  padding:13px;
+  width:100%;
+  background:#17623e;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:15px;
+}
+.result{
+  background:#e3f3e7;
+  padding:15px;
+  border-radius:10px;
+  margin-top:18px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.note{font-size:13px;color:#65776a;line-height:1.6}
+footer{text-align:center;padding:20px;color:#65776a;font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>जमीन माप कैलकुलेटर</h1>
+<p>Bihar Land Unit Converter</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Land Unit Converter</h2>
+
+<label>जमीन की मात्रा</label>
+<input type="number" id="amount" value="1" min="0" step="any">
+
+<label>किस यूनिट में है?</label>
+<select id="unit">
+<option value="sqft">Square Feet</option>
+<option value="dhur">Dhur</option>
+<option value="kattha">Kattha</option>
+<option value="decimal">Decimal / Disimil</option>
+<option value="bigha">Bigha</option>
+<option value="sqm">Square Meter</option>
+</select>
+
+<button onclick="convert()">Convert करें</button>
+
+<div class="result" id="result">
+Result यहां दिखेगा
+</div>
+
+<button onclick="copyResult()">Result Copy करें</button>
+</div>
+
+<div class="card">
+<h2>Plot Area Calculator</h2>
+
+<label>लंबाई (Feet)</label>
+<input type="number" id="length" placeholder="जैसे 40">
+
+<label>चौड़ाई (Feet)</label>
+<input type="number" id="width" placeholder="जैसे 30">
+
+<button onclick="plotArea()">Area Calculate करें</button>
+
+<div class="result" id="plotResult">
+Plot का area यहां दिखेगा
+</div>
+</div>
+
+<div class="card">
+<h2>माप की जानकारी</h2>
+<p>इस calculator में Bihar के लिए एक सामान्य अनुमान इस्तेमाल किया गया है:</p>
+<ul>
+<li>1 Dhur = 68.0625 Sq Ft</li>
+<li>1 Kattha = 1361.25 Sq Ft</li>
+<li>1 Decimal = 435.6 Sq Ft</li>
+<li>1 Bigha = 20 Kattha</li>
+</ul>
+<p class="note">
+स्थानीय जमीन माप अलग हो सकती है। सही conversion के लिए अपने क्षेत्र के माप की पुष्टि करें। यह calculator सामान्य अनुमान के लिए है, कानूनी जमीन माप के लिए नहीं।
+</p>
+</div>
+
+</main>
+
+<footer>
+Free Land Calculator | Bihar Land Tools
+</footer>
+
+<script>
+// Default conversion values in square feet.
+// Update these according to the local area's land measurement.
+const units={
+  sqft:1,
+  dhur:68.0625,
+  kattha:1361.25,
+  decimal:435.6,
+  bigha:27225,
+  sqm:10.7639104
+};
+
+function convert(){
+  let amount=parseFloat(document.getElementById("amount").value);
+  let unit=document.getElementById("unit").value;
+
+  if(!Number.isFinite(amount)||amount<0){
+    document.getElementById("result").innerText=
+      "कृपया सही मात्रा डालें";
+    return;
+  }
+
+  let sqft=amount*units[unit];
+
+  let output=
+  "Square Feet: "+sqft.toFixed(2)+"\n"+
+  "Dhur: "+(sqft/units.dhur).toFixed(2)+"\n"+
+  "Kattha: "+(sqft/units.kattha).toFixed(3)+"\n"+
+  "Decimal: "+(sqft/units.decimal).toFixed(3)+"\n"+
+  "Bigha: "+(sqft/units.bigha).toFixed(4)+"\n"+
+  "Square Meter: "+(sqft/units.sqm).toFixed(2);
+
+  document.getElementById("result").innerText=output;
+}
+
+function plotArea(){
+  let l=parseFloat(document.getElementById("length").value);
+  let w=parseFloat(document.getElementById("width").value);
+
+  if(!Number.isFinite(l)||!Number.isFinite(w)||l<=0||w<=0){
+    document.getElementById("plotResult").innerText=
+      "कृपया सही लंबाई और चौड़ाई डालें";
+    return;
+  }
+
+  let area=l*w;
+
+  document.getElementById("plotResult").innerText=
+  "Total Area: "+area.toFixed(2)+" Sq Ft\n"+
+  "Dhur: "+(area/units.dhur).toFixed(2)+"\n"+
+  "Kattha: "+(area/units.kattha).toFixed(3)+"\n"+
+  "Decimal: "+(area/units.decimal).toFixed(3);
+}
+
+function copyResult(){
+  let text=document.getElementById("result").innerText;
+  navigator.clipboard.writeText(text)
+  .then(()=>alert("Result copied!"))
+  .catch(()=>alert("Copy nahi ho paya"));
+}
+
+convert();
+</script>
+</body>
+</html>
